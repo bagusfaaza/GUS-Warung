@@ -155,4 +155,33 @@ public class MenuDAO {
             return false;
         }
     }
+
+    public List<Menu> getAllMenuWithStock() {
+    List<Menu> list = new ArrayList<>();
+
+    String sql = "SELECT id, nama_menu, stok FROM menu ORDER BY stok ASC";
+
+    try (Connection con = Koneksi.configDB();
+         PreparedStatement ps = con.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            Menu m = new Menu();
+            m.setId(rs.getInt("id"));
+
+            // 🔥 PAKAI setNama(), BUKAN setNamaMenu()
+            m.setNama(rs.getString("nama_menu"));
+            m.setStok(rs.getInt("stok"));
+
+            list.add(m);
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+
+    return list;
+}
+
+
 }
